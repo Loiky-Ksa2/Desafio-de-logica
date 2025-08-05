@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío de Lógica Automotriz</title>
+
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO ANIMADO --- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #23a6d5, #23d5ab, #ee7752, #e73c7e);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- ENCABEZADO --- */
+        .hero-header {
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero-header img {
+            max-width: 500px;
+            width: 90%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            margin: 2rem 0;
+        }
+        
+        .hero-header p {
+            max-width: 700px;
+            margin: 1rem auto;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* --- ESTILOS DE LAS TARJETAS CON ANIMACIÓN DE OLA --- */
+        .challenge-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .challenge-card .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Animación de ola */
+        .challenge-card::before, .challenge-card::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            min-width: 300vw;
+            min-height: 300vw;
+            background-color: rgba(255, 255, 255, 0.05);
+            animation-name: rotate;
+            animation-iteration-count: infinite;
+            animation-timing-function: linear;
+        }
+
+        .challenge-card::before {
+            bottom: 15vh;
+            border-radius: 45%;
+            animation-duration: 10s;
+        }
+
+        .challenge-card::after {
+            bottom: 12vh;
+            opacity: .5;
+            border-radius: 47%;
+            animation-duration: 10s;
+        }
+
+        @keyframes rotate {
+            0% { transform: translate(-50%, 0) rotateZ(0deg); }
+            50% { transform: translate(-50%, -2%) rotateZ(180deg); }
+            100% { transform: translate(-50%, 0%) rotateZ(360deg); }
+        }
+
+        /* --- BOTONES CON EFECTO RIPPLE --- */
+        .btn-custom {
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 600;
+            border-radius: 50px;
+        }
+        .btn-custom:hover {
+            color: #fff;
+        }
+        .btn-blue { background-color: #0d6efd; color: white; }
+        .btn-yellow { background-color: #ffc107; color: #333; }
+        .btn-green { background-color: #198754; color: white; }
+        .btn-red { background-color: #dc3545; color: white; }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple-effect 0.6s linear;
+            background-color: rgba(255, 255, 255, 0.7);
+        }
+
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        /* --- ESTILOS PARA MODALES --- */
+        .modal-content {
+            background-color: #2c3e50;
+            border: none;
+            border-radius: 15px;
+            color: #ecf0f1;
+        }
+        .modal-header {
+            border-bottom: 1px solid #34495e;
+        }
+        .modal-footer {
+             border-top: 1px solid #34495e;
+        }
+        .modal-title {
+            color: #fff;
+            font-weight: 600;
+        }
+        .code-block {
+            background-color: #1e2b37;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.9em;
+            border: 1px solid #34495e;
+        }
+        
+        .modal-body h5 {
+            color: #1abc9c;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .execution-area {
+            background-color: rgba(0,0,0,0.2);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .execution-area .form-control {
+            background-color: #34495e;
+            border-color: #566573;
+            color: #fff;
+        }
+        .execution-area .form-control::placeholder {
+            color: #95a5a6;
+        }
+        
+        #result-area {
+            margin-top: 1rem;
+            padding: 1rem;
+            background-color: #1e2b37;
+            border-radius: 8px;
+            min-height: 50px;
+            font-weight: bold;
+        }
+
+        /* --- PIE DE PÁGINA --- */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            background-color: rgba(0,0,0,0.2);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado -->
+    <header class="hero-header">
+        <div class="container">
+            <h1>🚗 Bienvenido al Desafío de Lógica con Estilo Automotriz</h1>
+            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" alt="Auto deportivo moderno">
+            <p>"Explora 4 desafíos de lógica de programación diseñados para estimular tu mente y mejorar tus habilidades técnicas. ¡Prepárate para pensar como un verdadero desarrollador!"</p>
+        </div>
+    </header>
+
+    <!-- Sección de Cards -->
+    <main class="container">
+        <div class="row">
+            <!-- Card 1: Números Primos -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="challenge-card text-center">
+                    <div class="card-icon" style="color: #0d6efd;">🧮</div>
+                    <h4 class="card-title">Números Primos</h4>
+                    <p class="card-text">Encuentra todos los números primos en un rango específico. Un desafío clásico para probar tu lógica de bucles y condicionales.</p>
+                    <button class="btn btn-custom btn-blue" data-bs-toggle="modal" data-bs-target="#modalPrimos">🔍 Ver solución</button>
+                </div>
+            </div>
+
+            <!-- Card 2: Serie Fibonacci -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="challenge-card text-center">
+                    <div class="card-icon" style="color: #ffc107;">🧠</div>
+                    <h4 class="card-title">Serie Fibonacci</h4>
+                    <p class="card-text">Genera la famosa secuencia de Fibonacci hasta un límite definido por el usuario. Ideal para practicar iteración o recursividad.</p>
+                    <button class="btn btn-custom btn-yellow" data-bs-toggle="modal" data-bs-target="#modalFibonacci">🔍 Ver solución</button>
+                </div>
+            </div>
+
+            <!-- Card 3: Cálculo de IMC -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="challenge-card text-center">
+                    <div class="card-icon" style="color: #198754;">⚙️</div>
+                    <h4 class="card-title">Cálculo de IMC</h4>
+                    <p class="card-text">Calcula el Índice de Masa Corporal (IMC) y clasifica el resultado. Un ejercicio práctico que combina matemáticas y lógica.</p>
+                    <button class="btn btn-custom btn-green" data-bs-toggle="modal" data-bs-target="#modalIMC">🔍 Ver solución</button>
+                </div>
+            </div>
+
+            <!-- Card 4: Palabra Palíndroma -->
+            <div class="col-lg-6 col-xl-3 mb-4">
+                <div class="challenge-card text-center">
+                    <div class="card-icon" style="color: #dc3545;">🔠</div>
+                    <h4 class="card-title">Palabra Palíndroma</h4>
+                    <p class="card-text">Verifica si una palabra se lee igual de izquierda a derecha que de derecha a izquierda. Perfecto para la manipulación de strings.</p>
+                    <button class="btn btn-custom btn-red" data-bs-toggle="modal" data-bs-target="#modalPalindromo">🔍 Ver solución</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de Página -->
+    <footer>
+        <p>🤖 Materia: Inteligencia Artificial | Sección 710 | Proyecto vreado por Loiky Casado</p>
+    </footer>
+
+    <!-- =================================================================== -->
+    <!--                          VENTANAS MODALES                           -->
+    <!-- =================================================================== -->
+
+    <!-- Modal 1: Números Primos -->
+    <div class="modal fade" id="modalPrimos" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Números Primos</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Código Funcional</h5>
+                    <pre class="code-block"><code>// Función para verificar si un número es primo
+function esPrimo(num) {
+  // Los números menores o iguales a 1 no son primos
+  if (num <= 1) return false;
+  // 2 es el único número primo par
+  if (num === 2) return true;
+  // Todos los otros números pares no son primos
+  if (num % 2 === 0) return false;
+  // Iteramos solo hasta la raíz cuadrada del número para optimizar
+  for (let i = 3; i <= Math.sqrt(num); i += 2) {
+    // Si es divisible por algún número, no es primo
+    if (num % i === 0) return false;
+  }
+  return true;
+}
+
+// Función principal que encuentra primos en un rango
+function encontrarPrimos(desde, hasta) {
+  const primos = [];
+  for (let i = desde; i <= hasta; i++) {
+    if (esPrimo(i)) {
+      primos.push(i);
+    }
+  }
+  return primos;
+}</code></pre>
+
+                    <h5>Explicación Paso a Paso</h5>
+                    <p>1. <strong>Función `esPrimo(num)`</strong>: Esta función auxiliar determina si un número es primo.
+                        <br>2. Primero, descarta casos base: números menores o iguales a 1 no son primos. El 2 es primo, y cualquier otro número par no lo es.
+                        <br>3. Luego, usa un bucle `for` que empieza en 3 y solo revisa divisores impares (`i += 2`) hasta la raíz cuadrada del número. Esto es una optimización clave, ya que si un número tiene un divisor mayor que su raíz cuadrada, debe tener también uno menor.
+                        <br>4. <strong>Función `encontrarPrimos(desde, hasta)`</strong>: Itera a través de cada número en el rango especificado.
+                        <br>5. Llama a `esPrimo()` para cada número. Si devuelve `true`, el número se añade a un array de resultados.</p>
+
+                    <h5>Tips de Optimización</h5>
+                    <p>La principal optimización ya está aplicada: verificar divisores solo hasta la raíz cuadrada (`Math.sqrt(num)`) y saltarse los números pares. Para rangos muy grandes, se podrían usar algoritmos más avanzados como la Criba de Eratóstenes.</p>
+
+                    <div class="execution-area">
+                        <h5>¡Pruébalo!</h5>
+                        <div class="row g-3">
+                            <div class="col">
+                                <input type="number" class="form-control" id="primoDesde" placeholder="Desde">
+                            </div>
+                            <div class="col">
+                                <input type="number" class="form-control" id="primoHasta" placeholder="Hasta">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-primary" id="btnEjecutarPrimos">Ejecutar</button>
+                            </div>
+                        </div>
+                        <div id="resultadoPrimos" class="mt-3 p-3 bg-dark rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Serie Fibonacci -->
+    <div class="modal fade" id="modalFibonacci" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Serie Fibonacci</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Código Funcional</h5>
+                    <pre class="code-block"><code>function generarFibonacci(limite) {
+  // Casos base
+  if (limite <= 0) return [];
+  if (limite === 1) return [0];
+
+  const secuencia = [0, 1];
+  let a = 0;
+  let b = 1;
+
+  // Bucle iterativo para generar la secuencia
+  while (b + a <= limite) {
+    let siguiente = a + b;
+    secuencia.push(siguiente);
+    a = b;
+    b = siguiente;
+  }
+
+  return secuencia;
+}</code></pre>
+
+                    <h5>Explicación Detallada</h5>
+                    <p>1. La función maneja casos especiales: si el límite es 0 o menor, devuelve un array vacío. Si es 1, devuelve `[0]`.
+                        <br>2. Se inicializa la secuencia con los dos primeros números de Fibonacci: `[0, 1]`.
+                        <br>3. Se usan dos variables, `a` y `b`, para almacenar los dos últimos números de la secuencia.
+                        <br>4. Un bucle `while` se ejecuta mientras la suma de `a` y `b` no supere el límite.
+                        <br>5. En cada iteración, se calcula el siguiente número, se añade al array `secuencia`, y se actualizan `a` y `b` para la siguiente iteración.</p>
+
+                    <h5>Tips de Mejora</h5>
+                    <p>Este enfoque iterativo es mucho más eficiente que la recursividad para Fibonacci, ya que evita el cálculo repetido de los mismos valores y previene un posible desbordamiento de la pila de llamadas (stack overflow) con números grandes.</p>
+
+                    <div class="execution-area">
+                        <h5>¡Pruébalo!</h5>
+                        <div class="row g-3">
+                            <div class="col">
+                                <input type="number" class="form-control" id="fibonacciLimite" placeholder="Generar hasta el número...">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-warning" id="btnEjecutarFibonacci">Ejecutar</button>
+                            </div>
+                        </div>
+                        <div id="resultadoFibonacci" class="mt-3 p-3 bg-dark rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 3: Cálculo de IMC -->
+    <div class="modal fade" id="modalIMC" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Cálculo de IMC</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Código Funcional</h5>
+                    <pre class="code-block"><code>function calcularIMC(pesoLibras, alturaMetros) {
+  // Factor de conversión de libras a kilogramos
+  const LBS_A_KG = 0.453592;
+
+  // Conversión y cálculo
+  const pesoKg = pesoLibras * LBS_A_KG;
+  const imc = pesoKg / (alturaMetros * alturaMetros);
+  
+  // Clasificación del resultado
+  let clasificacion = '';
+  if (imc < 18.5) {
+    clasificacion = 'Bajo peso';
+  } else if (imc >= 18.5 && imc < 24.9) {
+    clasificacion = 'Peso normal';
+  } else if (imc >= 25 && imc < 29.9) {
+    clasificacion = 'Sobrepeso';
+  } else {
+    clasificacion = 'Obesidad';
+  }
+
+  // Devolvemos el valor y su categoría
+  return `Tu IMC es ${imc.toFixed(2)} (${clasificacion})`;
+}</code></pre>
+
+                    <h5>Fórmula Explicada</h5>
+                    <p>1. <strong>Conversión de Unidades</strong>: El peso se ingresa en libras, pero la fórmula estándar de IMC usa kilogramos. Por lo tanto, el primer paso es convertir las libras a kg multiplicando por `0.453592`.
+                        <br>2. <strong>Fórmula IMC</strong>: La fórmula es `peso (kg) / (altura (m) * altura (m))`.
+                        <br>3. <strong>Clasificación</strong>: Se usa una estructura `if-else if-else` para comparar el valor del IMC con los rangos estándar y asignar una categoría (Bajo peso, Normal, etc.).
+                        <br>4. <strong>Resultado</strong>: La función devuelve un string formateado que incluye el valor del IMC redondeado a dos decimales y su clasificación.</p>
+
+                    <h5>Tips de Mejora</h5>
+                    <p>Utiliza `parseFloat` para asegurarte de que los valores de entrada se traten como números decimales. Añade validaciones robustas para evitar que el usuario ingrese cero o valores negativos para la altura y el peso.</p>
+
+                    <div class="execution-area">
+                        <h5>¡Pruébalo!</h5>
+                        <div class="row g-3">
+                            <div class="col">
+                                <input type="number" class="form-control" id="imcPeso" placeholder="Peso (libras)">
+                            </div>
+                            <div class="col">
+                                <input type="number" class="form-control" id="imcAltura" placeholder="Altura (metros)" step="0.01">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-success" id="btnEjecutarIMC">Ejecutar</button>
+                            </div>
+                        </div>
+                        <div id="resultadoIMC" class="mt-3 p-3 bg-dark rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Palabra Palíndroma -->
+    <div class="modal fade" id="modalPalindromo" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Solución: Palabra Palíndroma</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h5>Código Funcional</h5>
+                    <pre class="code-block"><code>function esPalindromo(texto) {
+  // 1. Normalizar el texto: minúsculas y sin espacios/puntuación
+  const textoProcesado = texto.toLowerCase().replace(/[\W_]/g, '');
+  
+  // 2. Invertir el texto procesado
+  // Lo convertimos en array, le damos la vuelta y lo unimos de nuevo
+  const textoInvertido = textoProcesado.split('').reverse().join('');
+  
+  // 3. Comparar el texto original procesado con el invertido
+  if (textoProcesado === textoInvertido) {
+    return `"${texto}" ¡Es un palíndromo!`;
+  } else {
+    return `"${texto}" No es un palíndromo.`;
+  }
+}</code></pre>
+
+                    <h5>Explicación Lógica</h5>
+                    <p>1. <strong>Normalización</strong>: Para una comparación justa, primero procesamos el texto. Lo convertimos todo a minúsculas con `toLowerCase()` y eliminamos todos los caracteres que no sean letras o números (incluyendo espacios, comas, etc.) usando la expresión regular `replace(/[\W_]/g, '')`.
+                        <br>2. <strong>Inversión</strong>: La forma más sencilla de invertir un string en JavaScript es:
+                        <br>   - `split('')`: Convertir el string en un array de caracteres.
+                        <br>   - `reverse()`: Invertir el orden de los elementos del array.
+                        <br>   - `join('')`: Unir los caracteres del array de nuevo en un string.
+                        <br>3. <strong>Comparación</strong>: Finalmente, comparamos el string normalizado con su versión invertida. Si son idénticos, la palabra es un palíndromo.</p>
+
+                    <h5>Tips de Mejora</h5>
+                    <p>El método `split/reverse/join` es muy legible. Una alternativa ligeramente más performante para strings muy largos sería usar un bucle `for` que compare el primer carácter con el último, el segundo con el penúltimo, y así sucesivamente hasta llegar al centro del string.</p>
+
+                    <div class="execution-area">
+                        <h5>¡Pruébalo!</h5>
+                        <div class="row g-3">
+                            <div class="col">
+                                <input type="text" class="form-control" id="palindromoTexto" placeholder="Escribe una palabra o frase">
+                            </div>
+                            <div class="col-auto">
+                                <button class="btn btn-danger" id="btnEjecutarPalindromo">Ejecutar</button>
+                            </div>
+                        </div>
+                        <div id="resultadoPalindromo" class="mt-3 p-3 bg-dark rounded"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap 5.3 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        // --- EFECTO RIPPLE PARA BOTONES ---
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add("ripple");
+
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+            button.appendChild(circle);
+        }
+
+        const buttons = document.getElementsByClassName("btn-custom");
+        for (const button of buttons) {
+            button.addEventListener("click", createRipple);
+        }
+        
+        // --- LÓGICA DE LOS EJERCICIOS ---
+
+        // 1. NÚMEROS PRIMOS
+        const btnEjecutarPrimos = document.getElementById('btnEjecutarPrimos');
+        btnEjecutarPrimos.addEventListener('click', () => {
+            const desde = parseInt(document.getElementById('primoDesde').value);
+            const hasta = parseInt(document.getElementById('primoHasta').value);
+            const resultadoDiv = document.getElementById('resultadoPrimos');
+
+            if (isNaN(desde) || isNaN(hasta) || desde < 0 || hasta < 0) {
+                resultadoDiv.innerHTML = '<span class="text-danger">Por favor, ingresa números válidos y positivos.</span>';
+                return;
+            }
+            if (desde > hasta) {
+                resultadoDiv.innerHTML = '<span class="text-danger">El número "desde" no puede ser mayor que "hasta".</span>';
+                return;
+            }
+
+            function esPrimo(num) {
+                if (num <= 1) return false;
+                if (num === 2) return true;
+                if (num % 2 === 0) return false;
+                for (let i = 3; i <= Math.sqrt(num); i += 2) {
+                    if (num % i === 0) return false;
+                }
+                return true;
+            }
+
+            const primos = [];
+            for (let i = desde; i <= hasta; i++) {
+                if (esPrimo(i)) {
+                    primos.push(i);
+                }
+            }
+
+            if (primos.length > 0) {
+                resultadoDiv.innerHTML = `<span class="text-success">Números primos encontrados:</span><br>${primos.join(', ')}`;
+            } else {
+                resultadoDiv.innerHTML = '<span class="text-warning">No se encontraron números primos en ese rango.</span>';
+            }
+        });
+        
+        // 2. SERIE FIBONACCI
+        const btnEjecutarFibonacci = document.getElementById('btnEjecutarFibonacci');
+        btnEjecutarFibonacci.addEventListener('click', () => {
+            const limite = parseInt(document.getElementById('fibonacciLimite').value);
+            const resultadoDiv = document.getElementById('resultadoFibonacci');
+
+            if (isNaN(limite) || limite < 0) {
+                resultadoDiv.innerHTML = '<span class="text-danger">Por favor, ingresa un número válido y positivo.</span>';
+                return;
+            }
+            
+            if (limite === 0) {
+                resultadoDiv.innerHTML = `<span class="text-success">Serie:</span><br>[0]`;
+                return;
+            }
+
+            let secuencia = [0, 1];
+            if (limite < 1) {
+                secuencia = [];
+            }
+            
+            while(secuencia[secuencia.length-1] + secuencia[secuencia.length-2] <= limite) {
+                let siguiente = secuencia[secuencia.length-1] + secuencia[secuencia.length-2];
+                secuencia.push(siguiente);
+            }
+
+            resultadoDiv.innerHTML = `<span class="text-success">Serie hasta ${limite}:</span><br>${secuencia.join(', ')}`;
+        });
+        
+        // 3. CÁLCULO DE IMC
+        const btnEjecutarIMC = document.getElementById('btnEjecutarIMC');
+        btnEjecutarIMC.addEventListener('click', () => {
+            const pesoLibras = parseFloat(document.getElementById('imcPeso').value);
+            const alturaMetros = parseFloat(document.getElementById('imcAltura').value);
+            const resultadoDiv = document.getElementById('resultadoIMC');
+
+            if (isNaN(pesoLibras) || isNaN(alturaMetros) || pesoLibras <= 0 || alturaMetros <= 0) {
+                resultadoDiv.innerHTML = '<span class="text-danger">Ingresa valores válidos y positivos para peso y altura.</span>';
+                return;
+            }
+            
+            const LBS_A_KG = 0.453592;
+            const pesoKg = pesoLibras * LBS_A_KG;
+            const imc = pesoKg / (alturaMetros * alturaMetros);
+            
+            let clasificacion = '';
+            let colorClass = '';
+
+            if (imc < 18.5) {
+                clasificacion = 'Bajo peso';
+                colorClass = 'text-warning';
+            } else if (imc < 24.9) {
+                clasificacion = 'Peso normal';
+                colorClass = 'text-success';
+            } else if (imc < 29.9) {
+                clasificacion = 'Sobrepeso';
+                colorClass = 'text-warning';
+            } else {
+                clasificacion = 'Obesidad';
+                colorClass = 'text-danger';
+            }
+
+            resultadoDiv.innerHTML = `Tu IMC es <strong class="${colorClass}">${imc.toFixed(2)}</strong>. Clasificación: <strong class="${colorClass}">${clasificacion}</strong>.`;
+        });
+        
+        // 4. PALABRA PALÍNDROMA
+        const btnEjecutarPalindromo = document.getElementById('btnEjecutarPalindromo');
+        btnEjecutarPalindromo.addEventListener('click', () => {
+            const texto = document.getElementById('palindromoTexto').value;
+            const resultadoDiv = document.getElementById('resultadoPalindromo');
+            
+            if (!texto.trim()) {
+                resultadoDiv.innerHTML = '<span class="text-danger">Por favor, ingresa una palabra o frase.</span>';
+                return;
+            }
+
+            const textoProcesado = texto.toLowerCase().replace(/[\W_]/g, '');
+            if (!textoProcesado) {
+                 resultadoDiv.innerHTML = '<span class="text-warning">El texto solo contiene símbolos o espacios. ¡Intenta con letras!</span>';
+                return;
+            }
+            const textoInvertido = textoProcesado.split('').reverse().join('');
+            
+            if (textoProcesado === textoInvertido) {
+                resultadoDiv.innerHTML = `<span class="text-success">"${texto}" ¡Es un palíndromo!</span>`;
+            } else {
+                resultadoDiv.innerHTML = `<span class="text-warning">"${texto}" No es un palíndromo.</span>`;
+            }
+        });
+    });
+    </script>
+</body>
+</html>
